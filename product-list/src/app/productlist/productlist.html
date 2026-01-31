@@ -1,0 +1,30 @@
+<h2>Product List</h2>
+
+<select [(ngModel)]="selectedCategory">
+  <option value="All">All</option>
+  <option value="Electronics">Electronics</option>
+  <option value="Clothing">Clothing</option>
+  <option value="Cosmetics">Cosmetics</option>
+</select>
+
+<div *ngIf="filteredProducts.length > 0; else noProducts">
+  <ul>
+    <li *ngFor="let product of filteredProducts; trackBy: trackByProductId">
+      <strong>{{ product.name }}</strong> -
+      ₹{{ product.price }} -
+
+      <!-- ngSwitch for category badge -->
+      <span [ngSwitch]="product.category">
+        <span *ngSwitchCase="'Electronics'" class="badge electronics">Electronics</span>
+        <span *ngSwitchCase="'Clothing'" class="badge clothing">Clothing</span>
+        <span *ngSwitchCase="'Cosmetics'" class="badge cosmetics">Cosmetics</span>
+        <span *ngSwitchDefault class="badge other">Other</span>
+      </span>
+
+    </li>
+  </ul>
+</div>
+
+<ng-template #noProducts>
+  <p>No products found.</p>
+</ng-template>
